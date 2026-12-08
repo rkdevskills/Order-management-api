@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Enums\UserRole;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,8 +19,17 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Admin user',
+            'email' => 'admin@example.com',
+            'role' => UserRole::Admin,
+            'password' => 'password'
+        ]);
+
+        User::factory()->create([
+            'name' => 'Staff user',
+            'email' => 'staff@example.com',
+            'role' => UserRole::Staff,
+            'password' => 'password'
         ]);
 
         $this->call([
